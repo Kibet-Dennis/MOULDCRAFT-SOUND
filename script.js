@@ -55,6 +55,15 @@ function openServicePanel(panelId, shouldScroll = true) {
   }
 }
 
+function closeServicePanels() {
+  servicePanels.forEach((panel) => {
+    panel.hidden = true;
+  });
+  document.querySelectorAll("[data-service-panel]").forEach((button) => {
+    button.classList.remove("is-active");
+  });
+}
+
 document.querySelectorAll("[data-service-panel]").forEach((button) => {
   button.addEventListener("click", (event) => {
     event.preventDefault();
@@ -71,6 +80,16 @@ if (initialPanel) {
 } else {
   openServicePanel("portfolio", false);
 }
+
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  const activePanel = servicePanels.find((panel) => !panel.hidden);
+  if (!activePanel || activePanel.contains(target) || target.closest("[data-service-panel]")) return;
+
+  closeServicePanels();
+});
 
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = lightbox.querySelector("img");
