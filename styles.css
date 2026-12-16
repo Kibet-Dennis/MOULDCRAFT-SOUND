@@ -77,15 +77,26 @@ img { display: block; max-width: 100%; }
 .hero-index { position: absolute; right: max(48px, calc((100vw - 1200px)/2)); bottom: 41px; color: #e6e9ee; font-size: 11px; letter-spacing: .1em; }
 .hero-index span { margin: 0 7px; color: #5e6570; }
 
-.intro-section { background: #ffffff; }
+.intro-section {
+  background:
+    linear-gradient(90deg, rgba(7,25,48,.94) 0%, rgba(7,25,48,.87) 55%, rgba(7,25,48,.76) 100%),
+    url("assets/about-team.jpeg") center / cover no-repeat;
+}
 .intro-grid { display: grid; grid-template-columns: 1fr 2fr .55fr; gap: 52px; align-items: start; }
 .section-kicker { display: flex; align-items: center; gap: 17px; color: #78602d; font-size: 10px; letter-spacing: .15em; white-space: nowrap; }
 .kicker-line { width: 33px; height: 1px; background: var(--gold); }
 .intro-copy h2, .section-heading h2, .reasons-heading h2 { font-size: clamp(35px, 4vw, 52px); }
+.intro-section .section-kicker { color: #f0d99c; }
+.intro-section .kicker-line { background: var(--gold-light); }
+.intro-section .intro-copy h2, .intro-section .intro-stat strong { color: #ffffff; }
+.intro-section .intro-copy h2 span, .intro-section .intro-stat strong span { color: var(--gold-light); }
 .intro-copy .lead { max-width: 600px; margin: 26px 0 14px; color: #263a54; font-size: 18px; line-height: 1.6; }
 .intro-copy > p:not(.lead) { max-width: 620px; color: var(--muted); font-size: 14px; }
 .text-link { display: inline-flex; gap: 22px; align-items: center; margin-top: 22px; padding-bottom: 7px; border-bottom: 1px solid rgba(179,138,53,.56); color: #10233f; font-size: 12px; font-weight: 600; }
 .text-link span { color: var(--gold); }
+.intro-section .intro-copy .lead, .intro-section .intro-copy > p:not(.lead), .intro-section .intro-stat > span { color: #e4eaf2; }
+.intro-section .text-link { border-bottom-color: rgba(215,180,95,.7); color: #ffffff; }
+.intro-section .text-link span { color: var(--gold-light); }
 .intro-stat { align-self: end; padding-bottom: 4px; }
 .intro-stat strong { display: flex; align-items: baseline; gap: 9px; font-family: var(--font-display); font-size: 39px; letter-spacing: -.08em; }
 .intro-stat strong span { color: var(--gold); font-size: 22px; }
