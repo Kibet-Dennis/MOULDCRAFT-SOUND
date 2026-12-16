@@ -56,12 +56,16 @@ function openServicePanel(panelId, shouldScroll = true) {
 }
 
 function closeServicePanels() {
+  const activePanel = servicePanels.find((panel) => !panel.hidden);
   servicePanels.forEach((panel) => {
     panel.hidden = true;
   });
   document.querySelectorAll("[data-service-panel]").forEach((button) => {
     button.classList.remove("is-active");
   });
+  if (activePanel && window.location.hash === `#${activePanel.id}`) {
+    history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+  }
 }
 
 document.querySelectorAll("[data-service-panel]").forEach((button) => {
