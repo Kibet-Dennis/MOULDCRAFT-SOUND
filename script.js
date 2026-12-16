@@ -89,6 +89,14 @@ document.addEventListener("click", (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
 
+  const portfolioLink = target.closest('a[href="#portfolio"]');
+  if (portfolioLink && !portfolioLink.hasAttribute("data-service-panel")) {
+    event.preventDefault();
+    history.replaceState(null, "", `${window.location.pathname}${window.location.search}#portfolio`);
+    openServicePanel("portfolio");
+    return;
+  }
+
   const activePanel = servicePanels.find((panel) => !panel.hidden);
   if (!activePanel || activePanel.contains(target) || target.closest("[data-service-panel]")) return;
 
